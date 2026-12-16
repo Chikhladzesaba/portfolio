@@ -1,0 +1,46 @@
+/* Light mode. The dark colours stay in each page; this file only changes them
+   when the <html> tag says data-theme="light". */
+html { color-scheme: dark; }
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --ink: #14161f;                      /* main text */
+  --bg: #f7f8fb;                       /* page background */
+  --dark: #1a1b22;
+  --border: rgba(20, 22, 31, .16);     /* box borders */
+  --line: rgba(20, 22, 31, .12);       /* divider lines */
+  --badge: rgba(0, 106, 255, .10);
+  --grey: rgba(20, 22, 31, .55);
+}
+
+/* Dimmer text */
+html[data-theme="light"] :is(.built-intro, .acc-panel li, .built-card p, .role-brand, .footer-bottom, .footer-note, .li-bio, .li-card .li-txt span) {
+  color: rgba(20, 22, 31, .66);
+}
+html[data-theme="light"] :is(.role .dates, .role .place) {
+  color: rgba(20, 22, 31, .66); background: rgba(20, 22, 31, .06);
+}
+
+/* "Things I built" panel and the About pop-up card */
+html[data-theme="light"] .band { background: #eceff6; }
+html[data-theme="light"] .li-card { background: #fff; box-shadow: 0 12px 32px rgba(20, 22, 31, .12); }
+
+/* White buttons become dark buttons */
+html[data-theme="light"] :is(.cta, .btn) { background: #14161f; color: #fff; }
+html[data-theme="light"] .btn:hover { background: #2a2d3a; }
+
+/* Game tags: deeper colours so they can be read on a light background */
+html[data-theme="light"] .built-chips span:nth-child(2) { --c: #b84a0c; }
+html[data-theme="light"] .built-chips span:nth-child(3) { --c: #3a7a14; }
+html[data-theme="light"] .built-chips span:nth-child(4) { --c: #8a6100; }
+
+/* The sun / moon button */
+.theme-btn {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center; cursor: pointer;
+  margin-left: auto; margin-right: 12px; padding: 0;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+  transition: border-color .2s ease, color .2s ease;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.theme-btn svg { width: 18px; height: 18px; }
+@media (max-width: 767px) { .theme-btn { margin-right: 8px; } }
