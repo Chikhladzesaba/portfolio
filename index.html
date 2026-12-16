@@ -18,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
   <style>
     /* Layout sizes.
@@ -465,6 +465,35 @@
   
     /* Header has no background; the About button gets a solid one instead */
     .pill.outline { background: var(--bg); }
+
+    /* ---------- Puzzles.ge card: uses the Puzzles.ge brand (colours, Poppins, small round corners) ---------- */
+    .pz { display: block; padding: 30px; border: 1px solid var(--border); font-family: Poppins, sans-serif; }
+    .pz, .pz-game { border-radius: 6px !important; }
+    .pz.reveal.in { transition: opacity .9s ease, transform .35s ease, border-color .3s ease; }
+    .pz.reveal.in:hover { transform: translateY(-5px); border-color: #058d69; }
+    .pz-head { display: flex; align-items: center; gap: 28px; margin-bottom: 30px; }
+    .pz-logo { width: 150px; flex: none; }
+    .pz-head p { font-size: 19px; line-height: 1.45; max-width: 36ch; }
+    .pz-games { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .pz-game { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 20px; aspect-ratio: 6 / 7; min-width: 0; }
+    .pz-name { font-size: 22px; font-weight: 600; line-height: 1.2; }
+    .pz-game img { width: 100%; height: 68%; object-fit: contain; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+    .pz-game:hover img { transform: scale(1.06) rotate(-2deg); }
+    .pz-crosswords { background: #058d69; color: #f3f8eb; }
+    .pz-top5 { background: #0059ff; color: #d5f577; }
+    .pz-scramble { background: #bbbeff; color: #0059ff; }
+    .pz-wordsearch { background: #ff6929; color: #d5f577; }
+    @media (max-width: 1099px) { .pz-games { grid-template-columns: 1fr 1fr; } .pz-game { aspect-ratio: 1; } }
+    @media (max-width: 767px) {
+      .pz { padding: 16px; }
+      .pz-head { gap: 16px; margin-bottom: 18px; }
+      .pz-logo { width: 96px; }
+      .pz-head p { font-size: 14px; }
+      .pz-games { gap: 10px; }
+      .pz-game { padding: 12px; gap: 10px; }
+      .pz-name { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pz.reveal.in:hover, .pz-game:hover img { transform: none; } }
   </style>
   <link rel="stylesheet" href="/theme.css">
   <script src="/theme.js"></script>
@@ -555,13 +584,18 @@
     <section id="featured-project" class="container">
       <div class="label">Things I built</div>
       <p class="built-intro reveal">Football puzzles for fans. I made them for my friends first, then they pushed me to go public.</p>
-      <div class="built single">
-        <a class="built-card reveal up" href="https://puzzles.ge/en/" target="_blank" rel="noopener">
-          <h3>Puzzles.ge</h3>
-          <p>Crosswords and quick games for football fans, in English and Georgian.</p>
-          <div class="built-chips"><span>Crosswords</span><span>Top 5</span><span>Scramble</span><span>Word Search</span></div>
-        </a>
-      </div>
+      <a class="pz reveal up" href="https://puzzles.ge/en/" target="_blank" rel="noopener">
+          <div class="pz-head">
+            <img class="pz-logo" src="images/puzzles/logo.svg" alt="Puzzles.ge">
+            <p>Crosswords and quick games for football fans, in English and Georgian.</p>
+          </div>
+          <div class="pz-games">
+            <span class="pz-game pz-crosswords"><span class="pz-name">Crosswords</span><img src="images/puzzles/crosswords.svg" alt="" loading="lazy"></span>
+            <span class="pz-game pz-top5"><span class="pz-name">Top 5</span><img src="images/puzzles/top5.svg" alt="" loading="lazy"></span>
+            <span class="pz-game pz-scramble"><span class="pz-name">Scramble</span><img src="images/puzzles/scramble.svg" alt="" loading="lazy"></span>
+            <span class="pz-game pz-wordsearch"><span class="pz-name">Word Search</span><img src="images/puzzles/wordsearch.svg" alt="" loading="lazy"></span>
+          </div>
+      </a>
     </section>
 
     <!-- Tools I built -->
